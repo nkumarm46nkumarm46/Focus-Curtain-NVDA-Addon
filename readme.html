@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Focus Curtain - User Guide</title>
+</head>
+<body>
+<h1>Focus Curtain</h1>
+<p><strong>Version:</strong> 2.4</p>
+
+<h2>Author and publisher</h2>
+<p><strong>Author:</strong> Naveen Kumar M</p>
+<p><strong>Organisation:</strong> EnAble India</p>
+<p><strong>Organisation address:</strong><br>
+Survey No. 9, Purva Gainz, 2nd Floor,<br>
+Beratana Agrahara, Lavakusha Nagar, Hosur Main Road,<br>
+Bengaluru, Karnataka 560100, India.</p>
+<p><strong>Website:</strong> <a href="https://www.enableindia.org/">https://www.enableindia.org/</a></p>
+
+<h2>About this add-on</h2>
+<p>Focus Curtain automates NVDA's built-in Screen Curtain according to the application that currently has focus. You can add individual applications to a saved list, so Screen Curtain is enabled when you move to one of those applications and disabled when you move to an application that is not on the list. You can also enable Screen Curtain for all applications.</p>
+
+<h2>Features</h2>
+<ul>
+<li>Automatically enables Screen Curtain when focus moves to an application in your selected application list.</li>
+<li>Automatically disables Screen Curtain when focus moves to an application that is not selected.</li>
+<li>Provides an all-applications mode that keeps Screen Curtain enabled across applications.</li>
+<li>Saves the selected application list and all-applications mode in your NVDA configuration folder, so these settings are retained when NVDA restarts.</li>
+</ul>
+
+<h2>Keyboard shortcuts</h2>
+<h3>NVDA+G - Add or remove the current application</h3>
+<p>Move focus to the application you want to manage and press <strong>NVDA+G</strong>. If the application is not in the list, Focus Curtain adds it. If it is already in the list, Focus Curtain removes it. The add-on announces the action.</p>
+<p>When an application is added, Screen Curtain automation is enabled. Screen Curtain is then turned on or off as application focus changes, according to the saved list.</p>
+
+<h3>NVDA+H - Toggle Screen Curtain for all applications</h3>
+<p>Press <strong>NVDA+H</strong> to turn on Screen Curtain for all applications. Press it again to turn Screen Curtain off and leave all-applications mode.</p>
+<p><strong>Important:</strong> Turning all-applications mode off also clears the per-application selection list. You will need to add applications again with NVDA+G if you want to use per-application automation.</p>
+
+<h2>How application-based automation works</h2>
+<ol>
+<li>Switch to the application you want Screen Curtain to cover.</li>
+<li>Press NVDA+G to add that application to the list.</li>
+<li>Switch to another application. Screen Curtain is enabled for applications in the list and disabled for applications that are not in the list.</li>
+<li>To remove an application from the list, focus that application and press NVDA+G again.</li>
+</ol>
+<p>The add-on identifies applications using the application name reported by NVDA. It does not provide a graphical settings dialog or a browseable list of saved applications.</p>
+
+<h2>Screen Curtain behaviour and limitations</h2>
+<ul>
+<li>Focus Curtain controls NVDA's built-in Screen Curtain. NVDA's Screen Curtain covers the entire display; it does not black out only the focused application window.</li>
+<li>The add-on changes Screen Curtain based on application focus. It does not provide separate curtains for individual windows within the same application.</li>
+<li>Application identification depends on NVDA being able to obtain an application name for the focused or foreground object. If no application name is available, the add-on cannot apply an application-specific rule for that focus event.</li>
+<li>In all-applications mode, Screen Curtain remains enabled as focus moves between applications.</li>
+<li>When all-applications mode is turned off with NVDA+H, the saved per-application list is cleared.</li>
+<li>The add-on has no separate pause or disable-automation shortcut.</li>
+</ul>
+
+<h2>Settings and data</h2>
+<p>Focus Curtain stores its settings in a file named <code>focusCurtainSettings.json</code> in the NVDA configuration folder. The file contains the automation-enabled state, all-applications mode, and the names of selected applications. The add-on does not include network or cloud synchronisation functionality.</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>The shortcut does not work:</strong> Make sure NVDA is running and try the shortcut again. The shortcuts use the NVDA modifier key configured on your system (usually Insert or Caps Lock).</li>
+<li><strong>The add-on cannot identify an application:</strong> Focus an accessible control in the target application and try NVDA+G again. The add-on relies on the application name supplied by NVDA.</li>
+<li><strong>Screen Curtain does not change:</strong> Check the NVDA log for errors. If the add-on reports that it could not change Screen Curtain, the Screen Curtain controller may not be available or the operation may have failed.</li>
+<li><strong>Screen Curtain covers the whole display:</strong> This is expected behaviour of NVDA's built-in Screen Curtain, not a limitation specific to Focus Curtain.</li>
+</ul>
+
+<h2>Compatibility and testing</h2>
+<p>The supplied manifest declares NVDA 2026.1 as the minimum required version and 2026.1 as the last tested version. The add-on package and Python syntax can be checked independently, but this build has not been executed inside NVDA as part of this documentation update. Compatibility and behaviour should be verified in the declared NVDA version before publication.</p>
+
+<h2>Installation and removal</h2>
+<p>Install the <code>.nvda-addon</code> package through NVDA's Add-on Store or by opening the package and following NVDA's installation prompts. Restart NVDA if requested. To remove the add-on, open NVDA's Add-on Store, locate Focus Curtain in the installed add-ons list, and use the available remove option. Restart NVDA if requested.</p>
+
+<h2>Support and feedback</h2>
+<p>For source code, support, bug reports, or feature requests, visit the <a href="https://github.com/nkumarm46nkumarm46/Focus-Curtain-NVDA-Addon">Focus Curtain GitHub repository</a>.</p>
+</body>
+</html>
